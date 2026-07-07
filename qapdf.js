@@ -526,3 +526,36 @@ let a=s.split(' ').map((value,index)=>{
     }
 }).join(' ')
 console.log(a)
+
+
+//flatten object
+
+function flattenObject(obj,parent='',result={}){
+    for(let key in obj)
+    {
+        let newKey=parent?`${parent}.${key}`:key;
+        if(typeof obj[key]==='object'&&obj[key]!=null){
+          flattenObject(obj[key],newKey,result)
+        }
+        else{
+            result[newKey]=obj[key]
+        }
+    }
+    return result
+}
+const obj = {
+  newObj: {
+    obj2: {
+      obj5: {
+        one: 1,
+      },
+    },
+    obj3: {
+      obj4: {
+        two: 2,
+      },
+    },
+  },
+};
+
+console.log(flattenObject(obj))
