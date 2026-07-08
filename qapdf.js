@@ -559,3 +559,45 @@ const obj = {
 };
 
 console.log(flattenObject(obj))
+
+
+//calculate total price
+const orders = [
+  {
+    orderId: 101,
+    items: [
+      { name: "Monitor", price: 500, quantity: 2 },
+      { name: "Cable", price: 100, quantity: 3 }
+    ]
+  },
+  {
+    orderId: 102,
+    items: null
+  },
+  {
+    orderId: 103,
+    items: [
+      { name: "Laptop", price: 1000, quantity: 1 }
+    ]
+  }
+];
+
+function totalPrice(orders,id){
+   let sum =0,Found=false;; 
+   for(let order of orders){
+       if(order.orderId==id){
+           Found=true;
+           if(!order.items||order.length==0){
+               return 'no items'
+           }
+           for(let item of order.items){
+               sum+=item.quantity*item.price
+           }
+       }
+   }
+   if(!Found){
+       return 'order is not found' 
+   }
+   return sum
+}
+console.log(totalPrice(orders,104))
