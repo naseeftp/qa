@@ -601,3 +601,62 @@ function totalPrice(orders,id){
    return sum
 }
 console.log(totalPrice(orders,104))
+
+//todo using use reducer
+import React from 'react';
+import { useReducer,useState} from 'react'
+
+function toDoReducer(state,action){
+switch(action.type){
+case 'add':
+return [...state,action.payload];
+
+case 'delete':
+return state.filter((_,index)=>
+  index!=action.payload
+)
+
+default:
+return state;
+}
+
+}
+
+function App(){
+  const [input,setInPut]=useState('');
+  const [todos,disptach]=useReducer(toDoReducer,[]);
+  const addTask=()=>{
+    if(input.trim()===''){
+      alert('enter a valid task')
+      return
+    }
+  disptach({
+    type:'add',
+    payload:input
+  })
+  setInPut('')
+
+  }
+
+  return(
+    <>
+    <input placeholder='enter your task' value={input} onChange={(e)=>setInPut(e.target.value)}></input>
+    <button onClick={addTask}> add task</button>
+    <ul>
+    {todos.map((todo,index)=>(
+      <li key={index}>{todo}
+      <button onClick={()=>disptach({type:'delete',payload:index})}>delete</button>
+      </li>
+      
+    ))}
+    
+    
+    </ul>
+    
+    </>
+  )
+  
+
+}
+
+export default App
